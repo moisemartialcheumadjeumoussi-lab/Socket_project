@@ -1,40 +1,37 @@
-﻿using System;
-using System.Net;
+﻿using System.Net;
 using System.Net.Sockets;
-using System.Threading;
-class server
+using Logger.core;
+
+public class Server
 {
-    private static Socket StartServer()
+    public static void Main()
     {
-        IPHostEntry ipHost = Dns.GetHostEntry(Dns.GetHostName());
-        IPAddress ipAddr = ipHost.AddressList[0];
-        IPEndPoint localEndPoint = new IPEndPoint(ipAddr, 1200);
-        Socket sender = new Socket(ipAddr.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
-        sender.Connect (localEndPoint);
-        Thread.Sleep(4000);
-        
-        sender.Close();
-        
-        return sender;
-    }
+        int serverPort = 8080;
+        IPAddress serverAddress = IPAddress.Any;
+        TcpListener serverSocket = new(serverAddress, serverPort);
 
-    private static Socket AcceptConnection(Socket socket)
-    {
-        IPHostEntry ipHost = Dns.GetHostEntry(Dns.GetHostName());
-        IPAddress ipAddr = ipHost.AddressList[0];
-        IPEndPoint localEndPoint = new IPEndPoint(ipAddr, 11111) ;
-        Socket client = new Socket(ipAddr.AddressFamily,SocketType.Stream, ProtocolType.Tcp);
-        
-        client.Connect(localEndPoint);
-        Thread.Sleep(4000);
-        
-        client.Close();
-        return client;
-    }
+        try
+        {
+            serverSocket.Start();
+            Console.WriteLine("Serveur démarré");
 
-    static void Main(string[] args)
-    {
-        
-        Socket a = StartServer();
+            while (true)
+            {
+                TcpClient client = serverSocket.AcceptTcpClient();
+                Client c = new Client(client);
+                ClientPool.Instance.AddClient(c);
+                
+                Thread thread = new(c.Live);
+                thread.Start();
+            }
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine("Erreur : " + e.Message);
+        }
+        finally
+        {
+            serverSocket.Stop();
+        }
     }
 }

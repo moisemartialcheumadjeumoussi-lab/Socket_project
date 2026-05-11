@@ -8,4 +8,8 @@
         <RootNamespace>Server</RootNamespace>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\Logger.core\Logger.core.csproj" />
+    </ItemGroup>
+
 </Project>
