@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Logger.Server", "Logger.Server\Logger.Server.csproj", "{49DA1CCB-4F7E-4AB2-94B0-C91B45633ED7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Logger.core", "Logger.core\Logger.core.csproj", "{8760ACF3-2A9A-4971-AF18-8CD5927E7AA6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Logger.Client", "Logger.Client\Logger.Client.csproj", "{5694F898-FF62-48B4-BB58-EDF110541169}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{49DA1CCB-4F7E-4AB2-94B0-C91B45633ED7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{49DA1CCB-4F7E-4AB2-94B0-C91B45633ED7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{49DA1CCB-4F7E-4AB2-94B0-C91B45633ED7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{49DA1CCB-4F7E-4AB2-94B0-C91B45633ED7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8760ACF3-2A9A-4971-AF18-8CD5927E7AA6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8760ACF3-2A9A-4971-AF18-8CD5927E7AA6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8760ACF3-2A9A-4971-AF18-8CD5927E7AA6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8760ACF3-2A9A-4971-AF18-8CD5927E7AA6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5694F898-FF62-48B4-BB58-EDF110541169}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5694F898-FF62-48B4-BB58-EDF110541169}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5694F898-FF62-48B4-BB58-EDF110541169}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5694F898-FF62-48B4-BB58-EDF110541169}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
